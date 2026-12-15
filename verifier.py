@@ -1,0 +1,61 @@
+
+from itertools import product
+
+
+# ==================================
+# 1. FIND COUNTEREXAMPLE
+# ==================================
+
+def find_counterexample(premises, conclusion, variables):
+    for values in product([True, False], repeat=len(variables)):
+        assignment = dict(zip(variables, values))
+
+        premise_results = [
+            premise(assignment) for premise in premises
+        ]
+
+        conclusion_result = conclusion(assignment)
+
+        if all(premise_results) and not conclusion_result:
+            return assignment
+
+    return None
+
+
+# ==================================
+# 2. CHECK ARGUMENT VALIDITY
+# ==================================
+
+def is_valid_argument(premises, conclusion, variables):
+    counterexample = find_counterexample(
+        premises, conclusion, variables
+    )
+
+    return counterexample is None
+
+
+# ==================================
+# 3. GENERATE ARGUMENT TRUTH TABLE
+# ==================================
+
+def generate_argument_truth_table(premises, conclusion, variables):
+    rows = []
+
+    for values in product([True, False], repeat=len(variables)):
+        assignment = dict(zip(variables, values))
+
+        premise_results = [
+            premise(assignment) for premise in premises
+        ]
+
+        conclusion_result = conclusion(assignment)
+
+        row = {
+            "assignment": assignment,
+            "premises": premise_results,
+            "conclusion": conclusion_result
+        }
+
+        rows.append(row)
+
+    return rows
