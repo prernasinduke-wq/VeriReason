@@ -11,7 +11,7 @@ def generate_assignments(variables):
 
 
 # ==================================
-# 1. FIND COUNTEREXAMPLE
+# 2. FIND COUNTEREXAMPLE
 # ==================================
 
 def find_counterexample(premises, conclusion, variables):
@@ -29,7 +29,7 @@ def find_counterexample(premises, conclusion, variables):
 
 
 # ==================================
-# 2. CHECK ARGUMENT VALIDITY
+# 3. CHECK ARGUMENT VALIDITY
 # ==================================
 
 def is_valid_argument(premises, conclusion, variables):
@@ -41,7 +41,7 @@ def is_valid_argument(premises, conclusion, variables):
 
 
 # ==================================
-# 3. GENERATE ARGUMENT TRUTH TABLE
+# 4. GENERATE ARGUMENT TRUTH TABLE
 # ==================================
 
 def generate_argument_truth_table(premises, conclusion, variables):
