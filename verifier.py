@@ -1,15 +1,21 @@
 
 from itertools import product
 
+# ==================================
+# 1. GENERATE TRUTH-VALUE ASSIGNMENTS
+# ==================================
+
+def generate_assignments(variables):
+    for values in product([True, False], repeat=len(variables)):
+        yield dict(zip(variables, values))
+
 
 # ==================================
 # 1. FIND COUNTEREXAMPLE
 # ==================================
 
 def find_counterexample(premises, conclusion, variables):
-    for values in product([True, False], repeat=len(variables)):
-        assignment = dict(zip(variables, values))
-
+    for assignment in generate_assignments(variables):
         premise_results = [
             premise(assignment) for premise in premises
         ]
@@ -41,8 +47,7 @@ def is_valid_argument(premises, conclusion, variables):
 def generate_argument_truth_table(premises, conclusion, variables):
     rows = []
 
-    for values in product([True, False], repeat=len(variables)):
-        assignment = dict(zip(variables, values))
+    for assignment in generate_assignments(variables):
 
         premise_results = [
             premise(assignment) for premise in premises
