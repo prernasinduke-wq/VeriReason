@@ -87,13 +87,7 @@ def create_argument_functions(premises, conclusion):
 # 4. CHECK ARGUMENT VALIDITY
 # ==================================
 
-def check_argument(premises, conclusion):
-    variables = collect_variables(premises, conclusion)
-
-    premise_functions, conclusion_function = create_argument_functions(
-        premises, conclusion
-    )
-
+def check_argument(premise_functions, conclusion_function, variables):
     counterexample = find_counterexample(
         premise_functions,
         conclusion_function,
@@ -175,20 +169,14 @@ def explain_result(is_valid, counterexample, premises, conclusion):
 # 6. GENERATE TRUTH TABLE
 # ==================================
 
-def create_truth_table(premises, conclusion):
-    variables = collect_variables(premises, conclusion)
-
-    premise_functions, conclusion_function = create_argument_functions(
-        premises, conclusion
-    )
-
+def create_truth_table(premise_functions, conclusion_function, variables):
     table = generate_argument_truth_table(
         premise_functions,
         conclusion_function,
         variables
     )
 
-    return variables, table
+    return table
 
 
 # ==================================
@@ -206,7 +194,15 @@ def main():
 
         print(f"Conclusion: {conclusion}")
 
-        variables, table = create_truth_table(premises, conclusion)
+        variables = collect_variables(premises, conclusion)
+
+        premise_functions, conclusion_function = create_argument_functions(
+            premises, conclusion
+        )
+
+        table = create_truth_table(
+            premise_functions, conclusion_function, variables
+        )
 
         print("\n=== ARGUMENT TRUTH TABLE ===")
 
@@ -236,7 +232,9 @@ def main():
         print("\n=== Verification Result ===")
 
         is_valid, counterexample = check_argument(
-            premises, conclusion
+            premise_functions,
+            conclusion_function,
+            variables
         )
 
         if is_valid:
