@@ -1,4 +1,3 @@
-
 # VeriReason
 
 **VeriReason** is a Python-based logical argument verification tool that evaluates propositional logic expressions, generates truth tables, and determines whether an argument is logically valid or invalid.
@@ -9,7 +8,6 @@ It can also identify counterexamples to invalid arguments and explain why an arg
 
 VeriReason is a functional project with automated tests covering its core logic, expression evaluation, and argument verification.
 
-
 ## Features
 
 - Evaluates logical expressions using AND, OR, NOT, and IMPLIES.
@@ -19,9 +17,9 @@ VeriReason is a functional project with automated tests covering its core logic,
 - Checks whether arguments are logically valid or invalid.
 - Finds counterexamples for invalid arguments.
 - Provides explanations for verification results.
+- Handles arguments with no premises, including tautological conclusions.
 - Handles invalid expressions and missing variables.
 - Includes automated tests for logic operations, argument verification, and expression parsing.
-
 
 ## Supported Logical Operators
 
@@ -43,7 +41,6 @@ VeriReason evaluates operators in the following order:
 5. IMPLIES
 
 Implication is evaluated from right to left (right-associative).
-
 
 ## Installation and Usage
 
@@ -69,8 +66,9 @@ python main.py
 
 Enter your premises one at a time. Type `done` when you have finished entering premises, then enter your conclusion.
 
-VeriReason will generate a truth table, determine whether the argument is logically valid, and explain the result.
+If you want to verify an argument without premises, type `done` immediately.
 
+VeriReason will generate a truth table, determine whether the argument is logically valid, and explain the result.
 
 ## Example
 
@@ -105,7 +103,6 @@ B = True
 
 Under this assignment, both premises are true while the conclusion is false.
 
-
 ## Running Tests
 
 VeriReason includes two test files to verify its functionality.
@@ -130,7 +127,6 @@ Both test suites cover logical operations, argument verification, truth-table ge
 - Uses a command-line interface rather than a graphical user interface.
 - Evaluates expressions using Boolean truth values.
 
-
 ## Technologies Used
 
 - **Python 3** — Core programming language.
@@ -140,9 +136,3 @@ Both test suites cover logical operations, argument verification, truth-table ge
 ## Dependencies
 
 VeriReason uses Python's standard library and does not require external packages.
-
-
-
-
-
-
